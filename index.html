@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BootUber - Auto Aceite</title>
+    <style>
+        :root {
+            --uber-black: #000000;
+            --uber-dark-gray: #121212;
+            --uber-card-gray: #1f1f1f;
+            --uber-border: #333333;
+            --uber-green: #06C167;
+            --uber-green-hover: #059f54;
+            --uber-red: #E11900;
+            --uber-red-hover: #bc1400;
+            --uber-blue: #0082FB;
+            --text-main: #FFFFFF;
+            --text-secondary: #A0A0A0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Uber Move Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--uber-black);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .smartphone-container {
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            max-height: 844px;
+            background-color: var(--uber-dark-gray);
+            border: 1px solid var(--uber-border);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+
+        @media (min-width: 401px) {
+            .smartphone-container {
+                height: 85vh;
+                border-radius: 24px;
+            }
+        }
+
+        header {
+            background-color: var(--uber-black);
+            padding: 20px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--uber-border);
+        }
+
+        header h1 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: var(--text-main);
+        }
+
+        header h1 span {
+            color: var(--uber-green);
+        }
+
+        .status-badge {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background-color: rgba(6, 193, 103, 0.15);
+            color: var(--uber-green);
+            border: 1px solid rgba(6, 193, 103, 0.3);
+        }
+
+        .content {
+            flex: 1;
+            padding: 16px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Banner de Teste / Assinatura */
+        .subscription-box {
+            background-color: var(--uber-card-gray);
+            border: 1px solid var(--uber-border);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: left;
+        }
+
+        .subscription-box h3 {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .subscription-box p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 14px;
+        }
+
+        .btn-pay {
+            background-color: var(--uber-green);
+            color: var(--uber-black);
+            border: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-pay:hover {
+            background-color: var(--uber-green-hover);
+        }
+
+        .card {
+            background-color: var(--uber-card-gray);
+            border-radius: 12px;
+            padding: 16px;
+            border: 1px solid var(--uber-border);
+        }
+
+        .card h2 {
+            font-size: 0.8rem;
+            margin-bottom: 14px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .input-group {
+            margin-bottom: 12px;
+        }
+
+        .input-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.8rem;
+            margin-bottom: 6px;
+            color: var(--text-secondary);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--uber-black);
+            border: 1px solid var(--uber-border);
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 500;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--uber-green);
+        }
+
+        .btn-toggle {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn-toggle:active {
+            transform: scale(0.98);
+        }
+
+        .btn-toggle.off {
+            background-color: var(--uber-green);
+            color: var(--uber-black);
+        }
+
+        .btn-toggle.off:hover {
+            background-color: var(--uber-green-hover);
+        }
+
+        .btn-toggle.on {
+            background-color: var(--uber-red);
+            color: white;
+        }
+
+        .btn-toggle.on:hover {
+            background-color: var(--uber-red-hover);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="smartphone-container">
+        <!-- Cabeçalho com estilo Uber -->
+        <header>
+            <h1>Boot<span>Uber</span></h1>
+            <div class="status-badge" id="badgeStatus">TESTE 24H</div>
+        </header>
+
+        <!-- Corpo -->
+        <div class="content">
+            
+            <!-- Caixa de Teste / Assinatura -->
+            <div class="subscription-box" id="subBox">
+                <h3>⏳ Período de Teste</h3>
+                <p>Restam <span id="timer" style="color: var(--text-main); font-weight: bold;">23h 59m</span> de acesso livre. Assine agora para garantir 30 dias contínuos.</p>
+                <button class="btn-pay" onclick="ativarAssinaturaMercadoPago()">Assinar por R$ 10,00 / mês</button>
+            </div>
+
+            <!-- Botão Principal de Ação -->
+            <button id="toggleBtn" class="btn-toggle off" onclick="toggleAutomation()">LIGAR BOOTUBER</button>
+
+            <!-- Configurações do Motorista -->
+            <div class="card">
+                <h2>Filtros de Aceite Automático</h2>
+                <div class="input-group">
+                    <label for="minKmRate">Valor Mínimo por KM (R$)</label>
+                    <input type="number" id="minKmRate" value="2.50" step="0.10">
+                </div>
+                <div class="input-group">
+                    <label for="minHourRate">Valor Mínimo por Hora (R$)</label>
+                    <input type="number" id="minHourRate" value="35.00" step="1.00">
+                </div>
+                <div class="input-group">
+                    <label for="maxPickupDist">Distância Máx. até o Passageiro (km)</label>
+                    <input type="number" id="maxPickupDist" value="3.0" step="0.5">
+                </div>
+                <div class="input-group">
+                    <label for="netProfit">Lucro Líquido Mínimo Estimado (%)</label>
+                    <input type="number" id="netProfit" value="65" step="5">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isRunning = false;
+
+        function toggleAutomation() {
+            isRunning = !isRunning;
+            const btn = document.getElementById('toggleBtn');
+            const badge = document.getElementById('badgeStatus');
+
+            if (isRunning) {
+                btn.textContent = "DESLIGAR BOOTUBER";
+                btn.className = "btn-toggle on";
+                badge.textContent = "RODANDO";
+                badge.style.backgroundColor = "rgba(225, 25, 0, 0.15)";
+                badge.style.color = "var(--uber-red)";
+                badge.style.borderColor = "rgba(225, 25, 0, 0.3)";
+            } else {
+                btn.textContent = "LIGAR BOOTUBER";
+                btn.className = "btn-toggle off";
+                badge.textContent = "TESTE 24H";
+                badge.style.backgroundColor = "rgba(6, 193, 103, 0.15)";
+                badge.style.color = "var(--uber-green)";
+                badge.style.borderColor = "rgba(6, 193, 103, 0.3)";
+            }
+        }
+
+        function ativarAssinaturaMercadoPago() {
+            window.open("https://www.mercadopago.com.br", "_blank");
+        }
+    </script>
+</body>
+</html>
